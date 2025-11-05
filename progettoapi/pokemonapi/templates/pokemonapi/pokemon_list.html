@@ -1,0 +1,73 @@
+{% extends 'pokemonapi/base.html' %}
+
+{% block title %}Pokemon Database{% endblock %}
+
+{% block content %}
+<h1>📋 Pokemon nel Database</h1>
+
+{% if messages %}
+<div style="margin: 20px 0;">
+    {% for message in messages %}
+    <div style="padding: 15px; border-radius: 8px; margin-bottom: 10px;
+                {% if message.tags == 'success' %}background: #d4edda; color: #155724;{% endif %}
+                {% if message.tags == 'error' %}background: #f8d7da; color: #721c24;{% endif %}
+                {% if message.tags == 'warning' %}background: #fff3cd; color: #856404;{% endif %}">
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div style="margin: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+    <div>
+        <strong>Totale Pokemon:</strong> {{ pokemon|length }}
+    </div>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="{% url 'pokemonapi:aggiungi_pokemon' %}" 
+           style="background: #4CAF50; color: white; padding: 10px 20px; 
+                  text-decoration: none; border-radius: 5px; font-weight: bold;">
+            🔍 Cerca Pokemon
+        </a>
+        <!-- {% if pokemon_list %}
+        <a href="{% url 'pokemonapi:delete_all_pokemon' %}" 
+           style="background: #f44336; color: white; padding: 10px 20px; 
+                  text-decoration: none; border-radius: 5px; font-weight: bold;">
+            🗑️ Elimina Tutti
+        </a>
+        {% endif %} -->
+    </div>
+</div>
+
+{% if pokemon %}
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; margin-top: 30px;">
+    {% for pkm in pokemon %}
+    <div style="border: 2px solid #ddd; padding: 15px; border-radius: 10px; text-align: center; 
+                background: #f9f9f9; transition: transform 0.2s; cursor: pointer;"
+         onmouseover="this.style.transform='scale(1.05)'"
+         onmouseout="this.style.transform='scale(1)'">
+        <a href="{% url 'pokemonapi:pokemon_detail' pkm.id %}" 
+           style="text-decoration: none; color: #333;">
+            <img src="{{ pkm.url_immagine }}" alt="{{ pkm.nome }}" 
+                 style="width: 120px; height: 120px;">
+            <h3 style="text-transform: capitalize; margin: 10px 0;">{{ pkm.nome }}</h3>
+            <p style="color: #666; font-size: 14px;">ID: #{{ pkm.pokemon_id }}</p>
+            <div style="background: #667eea; color: white; padding: 5px; border-radius: 5px; margin-top: 10px;">
+                <strong>Totale: {{ pkm.total_stats }}</strong>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div style="text-align: center; margin: 50px 0;">
+    <p style="font-size: 18px; color: #666;">Nessun Pokemon nel database!</p>
+    <div style="margin-top: 20px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+        <a href="{% url 'pokemonapi:aggiungi_pokemon' %}" 
+           style="display: inline-block; background: #4CAF50; color: white; 
+                  padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold;">
+            🔍 Cerca il tuo primo Pokemon
+        </a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

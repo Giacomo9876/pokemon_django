@@ -1,0 +1,112 @@
+{% extends 'pokemonapi/base.html' %}
+
+{% block title %}Battaglia Pokemon{% endblock %}
+
+{% block content %}
+<h1>⚔️ Battaglia Pokemon dal Database! ⚔️</h1>
+
+{% if error %}
+<div style="text-align: center; margin: 50px 0;">
+    <div style="background: #f8d7da; color: #721c24; padding: 20px; border-radius: 10px; display: inline-block;">
+        <p style="font-size: 18px;">{{ error }}</p>
+        <a href="{% url 'pokemonapi:aggiungi_pokemon' %}" 
+           style="display: inline-block; margin-top: 20px; background: #4CAF50; color: white; 
+                  padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold;">
+            ➕ Aggiungi Pokemon
+        </a>
+    </div>
+</div>
+{% else %}
+
+<div style="display: flex; justify-content: space-around; align-items: flex-start; margin: 40px 0; flex-wrap: wrap; gap: 20px;">
+    <!-- Pokemon 1 -->
+    <div style="text-align: center; {% if winner == pokemon1 %}border: 5px solid gold; box-shadow: 0 0 20px gold;{% endif %} 
+                padding: 20px; border-radius: 15px; background: #f0f0f0; min-width: 300px; flex: 1; max-width: 400px;">
+        <h2 style="text-transform: capitalize; color: #333; margin-bottom: 15px;">{{ pokemon1.nome }}</h2>
+        <img src="{{ pokemon1.url_immagine }}" alt="{{ pokemon1.nome }}" 
+             style="width: 150px; height: 150px; margin-bottom: 15px;">
+        <div style="text-align: left; background: white; padding: 15px; border-radius: 10px;">
+            <p style="margin: 8px 0;"><strong>❤️ Vita:</strong> {{ pokemon1.vita }}</p>
+            <p style="margin: 8px 0;"><strong>⚔️ Attacco:</strong> {{ pokemon1.attacco }}</p>
+            <p style="margin: 8px 0;"><strong>🛡️ Difesa:</strong> {{ pokemon1.difesa }}</p>
+            <p style="margin: 8px 0;"><strong>✨ Att. Speciale:</strong> {{ pokemon1.attacco_speciale }}</p>
+            <p style="margin: 8px 0;"><strong>🌟 Dif. Speciale:</strong> {{ pokemon1.difesa_speciale }}</p>
+            <p style="margin: 8px 0;"><strong>⚡ Velocità:</strong> {{ pokemon1.velocita }}</p>
+            <hr style="margin: 15px 0; border: 1px solid #ddd;">
+            <p style="font-size: 20px; font-weight: bold; text-align: center; color: #667eea;">
+                <strong>📊 Totale: {{ stats_pokemon_1 }}</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- VS -->
+    <div style="display: flex; align-items: center; justify-content: center; min-width: 80px;">
+        <div style="font-size: 48px; font-weight: bold; color: #ff5555;">VS</div>
+    </div>
+
+    <!-- Pokemon 2 -->
+    <div style="text-align: center; {% if winner == pokemon2 %}border: 5px solid gold; box-shadow: 0 0 20px gold;{% endif %} 
+                padding: 20px; border-radius: 15px; background: #f0f0f0; min-width: 300px; flex: 1; max-width: 400px;">
+        <h2 style="text-transform: capitalize; color: #333; margin-bottom: 15px;">{{ pokemon2.nome }}</h2>
+        <img src="{{ pokemon2.url_immagine }}" alt="{{ pokemon2.nome }}" 
+             style="width: 150px; height: 150px; margin-bottom: 15px;">
+        <div style="text-align: left; background: white; padding: 15px; border-radius: 10px;">
+            <p style="margin: 8px 0;"><strong>❤️ Vita:</strong> {{ pokemon2.vita }}</p>
+            <p style="margin: 8px 0;"><strong>⚔️ Attacco:</strong> {{ pokemon2.attacco }}</p>
+            <p style="margin: 8px 0;"><strong>🛡️ Difesa:</strong> {{ pokemon2.difesa }}</p>
+            <p style="margin: 8px 0;"><strong>✨ Att. Speciale:</strong> {{ pokemon2.attacco_speciale }}</p>
+            <p style="margin: 8px 0;"><strong>🌟 Dif. Speciale:</strong> {{ pokemon2.difesa_speciale }}</p>
+            <p style="margin: 8px 0;"><strong>⚡ Velocità:</strong> {{ pokemon2.velocita }}</p>
+            <hr style="margin: 15px 0; border: 1px solid #ddd;">
+            <p style="font-size: 20px; font-weight: bold; text-align: center; color: #667eea;">
+                <strong>📊 Totale: {{ stats_pokemon_2 }}</strong>
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Risultato -->
+<div style="text-align: center; background: #ffcb05; padding: 30px; border-radius: 15px; margin: 30px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+    {% if vincitore %}
+        <h2 style="font-size: 36px; color: #333; margin-bottom: 15px;">
+            🏆 Vince {{ vincitore.nome|upper }}! 🏆
+        </h2>
+        <p style="font-size: 20px; margin-top: 10px; font-weight: bold;">
+            Con un totale di <span style="color: #155724;">{{ vincitore.combattimento }}</span> punti 
+            contro <span style="color: #721c24;">{{ perdente.combattimento }}</span>!
+        </p>
+        <p style="font-size: 16px; margin-top: 10px; color: #666;">
+            Differenza: {{ differenza }} punti
+        </p>
+    {% else %}
+        <h2 style="font-size: 36px; color: #333; margin-bottom: 15px;">
+            🤝 È un pareggio! 🤝
+        </h2>
+        <p style="font-size: 20px; margin-top: 10px; font-weight: bold;">
+            Entrambi hanno {{ totale }} punti!
+        </p>
+    {% endif %}
+</div>
+
+<!-- Bottoni -->
+<div style="text-align: center; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 30px;">
+    <a href="{% url 'pokemonapi:combattimento_view' %}" 
+       style="background: #ff5555; color: white; padding: 15px 30px; 
+              text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 18px;
+              box-shadow: 0 3px 10px rgba(255,85,85,0.3); transition: transform 0.2s;"
+       onmouseover="this.style.transform='scale(1.05)'"
+       onmouseout="this.style.transform='scale(1)'">
+        🔄 Nuova Battaglia!
+    </a>
+    <a href="{% url 'pokemonapi:pokemon_list' %}" 
+       style="background: #667eea; color: white; padding: 15px 30px; 
+              text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 18px;
+              box-shadow: 0 3px 10px rgba(102,126,234,0.3); transition: transform 0.2s;"
+       onmouseover="this.style.transform='scale(1.05)'"
+       onmouseout="this.style.transform='scale(1)'">
+        📋 Vedi Database
+    </a>
+</div>
+
+{% endif %}
+{% endblock %}
